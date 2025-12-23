@@ -112,21 +112,33 @@ WSGI_APPLICATION = 'ebloodbank.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DATABASE_NAME', default='ebloodbank_db'),
-        'USER': config('DATABASE_USER', default='postgres'),
-        'PASSWORD': config('DATABASE_PASSWORD', default='daksh@postgres'),
-        'HOST': config('DATABASE_HOST', default='localhost'),
-        'PORT': config('DATABASE_PORT', default='5432'),
-        'OPTIONS': {
-            'connect_timeout': 10,
-        },
-        # Use psycopg3 (psycopg) adapter if available
-        'CONN_MAX_AGE': 600,
+# Use SQLite for local development if USE_SQLITE is True, otherwise use PostgreSQL
+# Default to SQLite for easier local development (set USE_SQLITE=False for PostgreSQL)
+USE_SQLITE = config('USE_SQLITE', cast=bool, default=True)
+
+if USE_SQLITE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': config('DATABASE_NAME', default='ebloodbank_db'),
+            'USER': config('DATABASE_USER', default='postgres'),
+            'PASSWORD': config('DATABASE_PASSWORD', default='daksh@postgres'),
+            'HOST': config('DATABASE_HOST', default='localhost'),
+            'PORT': config('DATABASE_PORT', default='5432'),
+            'OPTIONS': {
+                'connect_timeout': 10,
+            },
+            # Use psycopg3 (psycopg) adapter if available
+            'CONN_MAX_AGE': 600,
+        }
+    }
 
 
 # Password validation

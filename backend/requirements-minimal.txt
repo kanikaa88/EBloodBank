@@ -1,0 +1,24 @@
+# Minimal requirements for basic functionality
+# Use this if you have disk space issues
+# Note: Some features (Firebase, advanced features) may not work
+
+Django==4.2.7
+djangorestframework==3.14.0
+djangorestframework-simplejwt>=5.3.0
+django-cors-headers==4.3.1
+django-filter==23.5
+python-decouple==3.8
+Pillow>=10.4.0
+
+# Removed for minimal install:
+# psycopg[binary]>=3.1.0  # Not needed if using SQLite
+# firebase-admin>=6.0.0  # Optional
+# cryptography>=41.0.0  # Optional (needed for Firebase)
+# drf-spectacular==0.27.2  # Optional (API docs)
+# requests>=2.31.0  # Optional
+# gunicorn==21.2.0  # Only needed for production
+# whitenoise==6.8.0  # Only needed for production
+# dj-database-url==2.1.0  # Optional
+# pyjwt>=2.8.0  # Optional (included in simplejwt)
+# setuptools>=65.5.0  # Usually pre-installed
+

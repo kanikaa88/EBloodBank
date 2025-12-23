@@ -18,7 +18,7 @@ A comprehensive Blood Bank Management System built with Django REST Framework (B
 ### Backend
 - Django 4.2
 - Django REST Framework
-- PostgreSQL
+- PostgreSQL (or SQLite for local development)
 - JWT Authentication (Simple JWT)
 - Django Filter
 
@@ -50,6 +50,9 @@ E_BloodBank/
 ```
 
 ## Setup Instructions
+
+> **🚀 Quick Start?** See [QUICKSTART.md](./QUICKSTART.md) for the fastest way to get running!  
+> **📖 Detailed Guide?** See [LOCAL_SETUP.md](./LOCAL_SETUP.md) for comprehensive setup instructions with troubleshooting.
 
 ### Backend Setup
 
